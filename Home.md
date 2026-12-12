@@ -6,8 +6,8 @@ A hardware image processing engine that applies 3×3 convolution filters to a pi
 
 > 🎥 **Demo video:** coming soon (filmed on the DE1-SoC)
 
-![All five filters plus split screen, from simulation of the hardware](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/filters.png)
-*Output of the hardware design (exact simulation) on a test scene: each filter, plus split screen.*
+![All five filters plus split screen, photographed on the board](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/board_filters.jpg)
+*Photos of the VGA monitor driven by the DE1-SoC: each filter, plus split screen.*
 
 ---
 
@@ -192,7 +192,8 @@ end
 
 Both modes are implemented in the filter engine by changing **which source pixel** each screen position shows and **whether it is filtered**. The filter arithmetic itself is unchanged.
 
-![Split screen and side by side](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/display_modes.png)
+![Split screen and side by side](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/board_display_modes.jpg)
+*Split screen (SW9) and side by side (SW8) on the board, both with grayscale selected.*
 
 - **Split screen (SW9):** every frame pixel (x, y) shows source pixel (x, y) as usual. Pixels with x < 80 are copied unfiltered (`keep_original`), so the line between original and filtered runs through the middle of one full size image.
 - **Side by side (SW8):** each half of the screen shows the whole image at half size (80×60), original on the left and filtered on the right, with black bars above and below. Frame pixel (x, y) in rows 30 to 89 takes source pixel (2·(x mod 80), 2·(y − 30)), i.e. every other source pixel. The source address `half_x·240 + row·2` is computed with shifts, using 240 = 256 − 16. The engine **reads** from this shrunk position but **writes** to the screen position, which is what produces the half size copy.
@@ -245,11 +246,7 @@ python ../scripts/check_results.py
 
 The design runs on the DE1-SoC with all five filters, split screen and side by side working.
 
-![Zoomed detail](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/zoom_detail.png)
-*Zoomed in detail of the checkerboard in the test scene: blur softens the edges, sharpen exaggerates them, and Sobel keeps only the edges.*
-
-<!-- Add a photo of the monitor and board here:
-![Running on the DE1-SoC](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/board_photo.jpg) -->
+The photos at the top of this page and in Section 3.4 were taken of the monitor during testing. Blur softens edges, sharpen exaggerates them, and Sobel keeps only the edges.
 
 ### Speed
 Measured in clock cycles in simulation, at the board's 50 MHz clock:
