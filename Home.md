@@ -4,7 +4,7 @@
 
 A hardware image processing engine that applies 3×3 convolution filters to a picture stored in on chip memory and shows the result on a VGA monitor. Flipping a switch recomputes all 19,200 pixels in under 15 ms, faster than one screen refresh, with no processor and no software involved.
 
-> 🎥 **Demo video:** coming soon (filmed on the DE1-SoC)
+> 🎥 **[Demo video](https://youtube.com/shorts/EOZJlfuLDCQ)**
 
 ![All five filters plus split screen, photographed on the board](https://raw.githubusercontent.com/Pluse03/FPGAImageFilters/main/docs/images/board_filters.jpg)
 *Photos of the VGA monitor driven by the DE1-SoC: each filter, plus split screen.*
