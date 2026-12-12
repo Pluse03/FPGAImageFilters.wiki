@@ -14,4 +14,4 @@
 6. [Conclusion](Home#6-conclusion)
 7. [Citations](Home#7-citations-and-borrowed-work)
 
-**[Demo video](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)**
+**Demo video:** coming soon
